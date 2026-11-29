@@ -1,0 +1,16 @@
+{
+    "name": "Fixer33.VisionCone.URP",
+    "rootNamespace": "Fixer33.VisionCone.URP",
+    "references": ["Fixer33.VisionCone", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": ["FIXER33_VISIONCONE_URP"],
+    "versionDefines": [
+        { "name": "com.unity.render-pipelines.universal", "expression": "17.0.0", "define": "FIXER33_VISIONCONE_URP" }
+    ],
+    "noEngineReferences": false
+}
