@@ -17,6 +17,9 @@ Shader "Hidden/Fixer33/VisionCone/VisionMask"
         Pass
         {
             Name "Mask"
+            // Max blend: overlapping meshes keep the larger value, so a feathered edge (vertex alpha below 1) never cuts into another area drawn over it.
+            Blend One One
+            BlendOp Max
 
             HLSLPROGRAM
             #pragma vertex MaskVert
@@ -28,16 +31,26 @@ Shader "Hidden/Fixer33/VisionCone/VisionMask"
             struct MaskAttributes
             {
                 float3 positionWS : POSITION; // mesh vertices are already in world space
+                half4 color : COLOR;          // alpha = mask value at the vertex (1 when the mesh has no colors: Unity supplies white)
             };
 
-            float4 MaskVert(MaskAttributes input) : SV_POSITION
+            struct MaskVaryings
             {
-                return mul(_VisionMaskVP, float4(input.positionWS, 1.0));
+                float4 positionCS : SV_POSITION;
+                half alpha : TEXCOORD0;
+            };
+
+            MaskVaryings MaskVert(MaskAttributes input)
+            {
+                MaskVaryings output;
+                output.positionCS = mul(_VisionMaskVP, float4(input.positionWS, 1.0));
+                output.alpha = input.color.a;
+                return output;
             }
 
-            half4 MaskFrag() : SV_Target
+            half4 MaskFrag(MaskVaryings input) : SV_Target
             {
-                return half4(1, 1, 1, 1);
+                return half4(input.alpha, input.alpha, input.alpha, input.alpha);
             }
             ENDHLSL
         }

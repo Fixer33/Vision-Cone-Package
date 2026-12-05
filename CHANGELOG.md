@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.1] - 2026-12-05
+
+### Added
+- The mask shader reads the vertex alpha of the visible-area and `ExtraAreaMesh` meshes as the mask value (a mesh without colors is 1, as before) and blends with Max, so game light pools can feather their edge with a ring of vertices at alpha 0.
+
 ## [0.3.0] - 2026-11-30
 
 ### Added
